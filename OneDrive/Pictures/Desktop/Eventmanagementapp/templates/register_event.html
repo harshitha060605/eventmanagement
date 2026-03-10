@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register for Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Event Registration</h1>
+
+    <div class="card">
+        <form method="POST">
+            <input type="text" name="name" placeholder="Full Name" required><br>
+            <input type="text" name="phone" placeholder="Phone Number" required><br>
+            <input type="email" name="email" placeholder="Email" required><br>
+            <input type="text" name="college" placeholder="College Name" required><br>
+
+            <button type="submit">Submit Registration</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

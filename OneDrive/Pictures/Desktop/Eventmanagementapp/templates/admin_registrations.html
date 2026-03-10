@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Event Registrations{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Event Registrations</h1>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>College</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Payment Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reg in registrations %}
+                <tr>
+                    <td>{{ reg[0] }}</td>
+                    <td>{{ reg[4] }}</td>
+                    <td>{{ reg[2] }}</td>
+                    <td>{{ reg[3] }}</td>
+                    <td class="status-paid">{{ reg[5] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <a href="/admin" class="btn">Back to Dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

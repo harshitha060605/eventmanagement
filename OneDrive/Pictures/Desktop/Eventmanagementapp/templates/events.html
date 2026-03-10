@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Available Events{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Available Events</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="card success-message">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="events-grid">
+        {% for event in events %}
+        <div class="card event-card">
+            <h3>{{ event[1] }}</h3>
+
+            <p><strong>Date:</strong> {{ event[2] }}</p>
+            <p><strong>Venue:</strong> {{ event[3] }}</p>
+            <p><strong>Price:</strong> ₹{{ event[4] }}</p>
+            <p><strong>Registrations:</strong> {{ event[5] }}</p>
+
+            <a href="/register_event/{{ event[0] }}" class="btn">Register</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="logout-section">
+        <a href="/logout" class="btn-outline">Logout</a>
+    </div>
+
+</div>
+
+{% endblock %}

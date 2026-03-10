@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Create Event</h1>
+
+    <div class="card">
+        <form method="POST">
+            <input type="text" name="title" placeholder="Event Title" required><br>
+            <input type="text" name="date" placeholder="Event Date" required><br>
+            <input type="text" name="venue" placeholder="Venue" required><br>
+            <input type="number" name="price" placeholder="Event Price (₹)" required><br>
+            <button type="submit">Create Event</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

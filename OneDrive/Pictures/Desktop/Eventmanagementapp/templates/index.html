@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-container">
+
+        <div class="hero-text">
+            <h1>Modern Event Registration Platform</h1>
+            <p>
+                Create, manage and track event registrations with powerful analytics 
+                and secure payments.
+            </p>
+
+            <a href="/register" class="btn">Get Started For Free</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/hero.png') }}" alt="Dashboard">
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+
+    <div class="feature-header">
+        <h2>Create a seamless experience for attendees</h2>
+        <p>Our all-in-one event registration software helps you launch and manage events effortlessly.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>🎟 Seamless Experience</h3>
+            <p>
+                Event creation and ticketing tools that allow you to quickly and easily set up your 
+                online ticketing system and start selling tickets in just minutes.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🌐 Customizable Event Pages</h3>
+            <p>
+                Provide a seamless checkout experience with elegantly designed registration pages. 
+                Attendees can register securely in just a few clicks.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📱 Organizer App Support</h3>
+            <p>
+                Monitor registrations, check-in attendees with contactless scanning, and 
+                view real-time event analytics on the go.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

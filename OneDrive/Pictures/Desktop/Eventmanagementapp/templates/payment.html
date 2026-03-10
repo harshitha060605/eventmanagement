@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Processing Payment</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Roboto Slab',serif;
+background:#0d0d1f;
+color:white;
+text-align:center;
+padding-top:120px;
+}
+
+h2{
+font-size:28px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Redirecting to Secure Payment...</h2>
+
+<script>
+
+var options = {
+
+"key": "{{ razorpay_key }}",
+
+"amount": "{{ amount }}",
+
+"currency": "INR",
+
+"name": "Event Management System",
+
+"description": "Event Ticket Payment",
+
+"order_id": "{{ order_id }}",
+
+"handler": function (response) {
+
+var form = document.createElement("form");
+
+form.method = "POST";
+
+form.action = "/payment_success";
+
+form.innerHTML = `
+<input type="hidden" name="razorpay_payment_id" value="${response.razorpay_payment_id}">
+<input type="hidden" name="razorpay_order_id" value="${response.razorpay_order_id}">
+<input type="hidden" name="razorpay_signature" value="${response.razorpay_signature}">
+`;
+
+document.body.appendChild(form);
+
+form.submit();
+
+},
+
+"theme": {
+"color": "#6a0dad"
+}
+
+};
+
+window.onload = function(){
+
+var rzp = new Razorpay(options);
+
+rzp.open();
+
+};
+
+</script>
+
+</body>
+</html>

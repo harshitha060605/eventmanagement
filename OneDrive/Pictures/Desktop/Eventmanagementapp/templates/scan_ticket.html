@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Scan Event Ticket</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+#reader{
+width:400px;
+margin:auto;
+margin-top:30px;
+}
+
+#result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Scan Event Ticket</h1>
+
+<div class="card">
+
+<div id="reader"></div>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let scanner;
+
+function startScanner(){
+
+    scanner = new Html5QrcodeScanner(
+        "reader",
+        { fps: 10, qrbox: 250 }
+    );
+
+    scanner.render(onScanSuccess);
+
+}
+
+function onScanSuccess(decodedText){
+
+    scanner.clear();   // stop scanning after first scan
+
+    fetch("/verify_ticket/" + decodedText)
+    .then(response => response.text())
+    .then(data => {
+
+        document.getElementById("result").innerHTML = data;
+
+        // reopen scanner after 2 seconds
+        setTimeout(() => {
+
+            document.getElementById("result").innerHTML = "";
+            startScanner();
+
+        }, 2000);
+
+    });
+
+}
+
+startScanner();
+
+</script>
+
+</body>
+</html>

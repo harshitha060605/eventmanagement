@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <div class="card">
+        <h3>📊 Analytics Overview</h3>
+        <p><strong>Total Events:</strong> {{ total_events }}</p>
+        <p><strong>Total Users:</strong> {{ total_users }}</p>
+        <p><strong>Total Registrations:</strong> {{ total_registrations }}</p>
+        <p><strong>Total Revenue:</strong> ₹{{ total_revenue }}</p>
+    </div>
+
+    <div class="admin-actions">
+        <a href="/create_event" class="btn">Create Event</a>
+        <a href="/admin_registrations" class="btn">View Registrations</a>
+        <a href="/download_report" class="btn">Download Report</a>
+        <a href="/logout" class="btn-outline">Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>
